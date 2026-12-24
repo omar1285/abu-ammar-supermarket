@@ -1,11 +1,11 @@
 # Abu Ammar Supermarket — Project Progress
 
-**Last Updated:** 2026-12-22  
-**Total XP:** 1,155 XP  
+**Last Updated:** 2026-12-24  
+**Total XP:** 1,455 XP  
 **Current Rank:** Cashier  
 **Next Rank:** Section Supervisor at 1,500 XP  
-**Current Level:** Level 4 — Database  
-**Status:** Completed (including Level 4 Boss Fight)
+**Current Level:** Level 5 — First API  
+**Status:** Completed (including Level 5 Boss Fight and Code Learning Review)
 
 ---
 
@@ -98,5 +98,47 @@
 
 ---
 
+## Level 5 — First API
+
+**Status:** Completed ✅ (including all five tasks, Level 5 Boss Fight, and Code Learning Review)
+
+### XP & Rank Summary
+- **Previous Total XP:** 1,155 XP
+- **Level 5 XP Breakdown:**
+  - Task 1 (`server`, `port`, `localhost`, port conflict): +30 XP
+  - Task 2 (First branch `feature/products-api`): +30 XP
+  - Task 3 (Categories & Products CRUD API + DTOs + Validation + line-by-line controller reading): +50 XP
+  - Task 4 (Swagger UI + HTTP Status Codes `200`, `201`, `204`, `400`, `404`, `409`): +40 XP
+  - Task 5 (First Pull Request `#1`, review, merge into `main`, branch cleanup): +50 XP
+  - Boss Fight: +100 XP
+- **Level 5 XP Earned:** 300 XP
+- **New Total XP:** 1,455 XP
+- **Current Rank:** Cashier
+- **Next Rank:** Section Supervisor (at 1,500 XP — 45 XP remaining)
+
+### Completed Milestones
+- Ran backend locally on `http://localhost:5009`, verified `200 OK` JSON response, observed real port conflict (`address already in use`), and verified port/PID inspection with `Get-NetTCPConnection`.
+- Created first feature branch `feature/products-api` per Level 5+ Git policy.
+- Implemented **10 CRUD endpoints** in `CategoriesController.cs` and `ProductsController.cs` with `CategoryDtos.cs` and `ProductDtos.cs`, validation, Soft Delete (`IsActive = false`), computed `Quantity` from `InventoryBatches`, and removed `WeatherForecast` template files.
+- Installed `Swashbuckle.AspNetCore.SwaggerUI` `11.0.1`, enabled Swagger UI in `Development` (`/swagger`), and tested live endpoints & status codes against Neon.
+- Opened, reviewed, and merged **Pull Request `#1`** into `main` (`8f43172`, commit `c78d87c`), pulled `main`, and deleted `feature/products-api`.
+- Verified `dotnet build --no-restore` passed with **0 Warning(s), 0 Error(s)**.
+
+### Approved Decisions in Level 5
+- **Soft Delete:** `DELETE` sets `IsActive = false` on Categories and Products to protect historical data.
+- **Direct `AppDbContext` in Controllers:** Kept simple in Level 5 (`Services` layer deferred to Level 7).
+- **Computed stock only:** `Products.Quantity` is excluded from input DTOs and calculated from `InventoryBatches.QuantityRemaining`.
+- **Nullable barcode normalization:** Blank/whitespace barcodes are normalized to `null` for PostgreSQL nullable unique index compatibility.
+- **Development-only Swagger UI:** Enabled inside `if (app.Environment.IsDevelopment())`.
+
+### Boss Fight Learning Outcome
+- Understood the **3-layer defense** against invalid input (e.g., negative selling price): Frontend for UX only, Backend (`DTO Validation` + `Controller`) as the mandatory gatekeeper (`400 Bad Request`), and PostgreSQL `Check Constraints` as the final safety net.
+
+### Code Learning Review (Completed ✅)
+- **Files reviewed:** `CategoriesController.cs`, `ProductsController.cs`, `ProductDtos.cs`, `Program.cs`.
+- **Concepts covered:** `API` vs `Controller` vs `Endpoint`, `DTO` vs `Entity` & Mapping, `[ApiController]`/`[Route]`/Dependency Injection, 2-step validation (DTO shape validation + DB existence/uniqueness checks before saving), EF Core (`AsNoTracking`, dynamic `Where` + `EF.Functions.ILike`, single-query `.Select` projection with `InventoryBatches.Sum`), Soft Delete, and Development-only Swagger UI.
+
+---
+
 ## Next Step
-- **Level 5 — First API** (following the original learning roadmap; start first feature branch & PR from Level 5 per Git policy).
+- **Level 6 — Frontend (Next.js + TypeScript, Node & npm, port 3000, API integration, and CORS)** (following the original learning roadmap).
