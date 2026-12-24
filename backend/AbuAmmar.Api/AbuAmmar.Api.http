@@ -3,9 +3,83 @@
 GET {{AbuAmmar.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
-###
+### Categories
 
-GET {{AbuAmmar.Api_HostAddress}}/weatherforecast/
+GET {{AbuAmmar.Api_HostAddress}}/api/categories
 Accept: application/json
 
 ###
+
+GET {{AbuAmmar.Api_HostAddress}}/api/categories/1
+Accept: application/json
+
+###
+
+POST {{AbuAmmar.Api_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "مخبوزات"
+}
+
+###
+
+PUT {{AbuAmmar.Api_HostAddress}}/api/categories/1
+Content-Type: application/json
+
+{
+  "name": "ألبان",
+  "isActive": true
+}
+
+###
+
+DELETE {{AbuAmmar.Api_HostAddress}}/api/categories/1
+
+### Products
+
+GET {{AbuAmmar.Api_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+GET {{AbuAmmar.Api_HostAddress}}/api/products?categoryId=1&search=لبن
+Accept: application/json
+
+###
+
+GET {{AbuAmmar.Api_HostAddress}}/api/products/1
+Accept: application/json
+
+###
+
+POST {{AbuAmmar.Api_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "عيش بلدي",
+  "barcode": "DEMO-9999",
+  "categoryId": 1,
+  "purchaseCost": 1.5000,
+  "sellingPrice": 2.00,
+  "lowStockThreshold": 20.000
+}
+
+###
+
+PUT {{AbuAmmar.Api_HostAddress}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "لبن كامل الدسم 1 لتر",
+  "barcode": "DEMO-0001",
+  "categoryId": 1,
+  "purchaseCost": 32.0000,
+  "sellingPrice": 38.00,
+  "lowStockThreshold": 10.000,
+  "isActive": true
+}
+
+###
+
+DELETE {{AbuAmmar.Api_HostAddress}}/api/products/1
