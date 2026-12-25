@@ -9,6 +9,12 @@
 
 ---
 
+## Active Coaching & Working Rules
+- **Proactive Engineering Suggestions:** Keep `index.html` as the roadmap backbone, without limiting learning strictly to its checklist. Whenever a real-world engineering concept, Backend/.NET pattern, gap, or valuable extra skill fits the current stage and the learner's background (whether essential or genuinely beneficial), proactively suggest it with a clear explanation of its value and wait for approval before applying it.
+- **Learning & Communication Style:** One task at a time; build the core concept before terminology; explain real code clearly in natural Egyptian Arabic using exact English technical terms (no Arabic transliteration); always plan and wait for explicit approval before editing files or running Git write/push operations.
+
+---
+
 ## Level 1 — Customer Understanding and Requirements
 
 **Status:** Completed ✅ (including Level 1 Boss Fight)
