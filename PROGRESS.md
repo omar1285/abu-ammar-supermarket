@@ -1,11 +1,11 @@
 # Abu Ammar Supermarket — Project Progress
 
-**Last Updated:** 2026-12-24  
-**Total XP:** 1,455 XP  
-**Current Rank:** Cashier  
-**Next Rank:** Section Supervisor at 1,500 XP  
-**Current Level:** Level 5 — First API  
-**Status:** Completed (including Level 5 Boss Fight and Code Learning Review)
+**Last Updated:** 2026-12-25  
+**Total XP:** 1,745 XP  
+**Current Rank:** Section Supervisor (مشرف قسم)  
+**Next Rank:** Branch Manager (مدير فرع) at 2,500 XP  
+**Current Level:** Level 6 — Frontend  
+**Status:** Completed (including Level 6 Boss Fight, PR #2, and Code Learning Review)
 
 ---
 
@@ -140,5 +140,57 @@
 
 ---
 
-## Next Step
-- **Level 6 — Frontend (Next.js + TypeScript, Node & npm, port 3000, API integration, and CORS)** (following the original learning roadmap).
+## Level 6 — Frontend
+
+**Status:** Completed ✅ (including all five tasks, Level 6 Boss Fight, PR #2, and Code Learning Review)
+
+### XP & Rank Summary
+- **Previous Total XP:** 1,455 XP
+- **Level 6 XP Breakdown:**
+  - Task 1 (`Node.js`, `npm`, `package.json`, `scripts`): +30 XP
+  - Task 2 (Create Next.js + TypeScript + Tailwind CSS app and run on port `3000`): +30 XP
+  - Task 3 (Products page fetching live data from Backend API): +50 XP
+  - Task 4 (Encounter, understand, and resolve `CORS` in Backend): +40 XP
+  - Task 5 (Add Product form + Frontend vs. Backend validation): +40 XP
+  - Boss Fight (Port `3000` conflict between Backend and Frontend): +100 XP
+- **Level 6 XP Earned:** 290 XP
+- **New Total XP:** 1,745 XP
+- **Current Rank:** Section Supervisor (مشرف قسم)
+- **Next Rank:** Branch Manager (مدير فرع) at 2,500 XP
+
+### Completed Milestones
+- Verified local Node.js (`v26.15.1`) and npm (`11.21.3`, invoked via `npm.cmd` on Windows PowerShell due to `npm.ps1` execution policy).
+- Created Arabic RTL Next.js (`16.5.3`) + React (`19.3.1`) + TypeScript (`^5`) + Tailwind CSS (`4.3.3`) application inside `frontend/` using App Router and offline-safe system Arabic fonts.
+- Fixed browser-extension hydration mismatch warning (`TotalExt-Lang-en`) by adding `suppressHydrationWarning` on `<body>` in `frontend/src/app/layout.tsx`.
+- Built `frontend/src/types/catalog.ts`, `frontend/src/lib/api.ts`, and `frontend/src/app/products/page.tsx` displaying live Neon products and categories from `http://localhost:5009`.
+- Observed the real browser `CORS` error (`No 'Access-Control-Allow-Origin' header`) in Chrome DevTools Console, then added a restricted CORS policy (`FrontendDevPolicy` allowing `http://localhost:3000`) in `backend/AbuAmmar.Api/Program.cs` and verified live data loading.
+- Built `frontend/src/components/AddProductForm.tsx` with client-side validation, backend `400`/`409` error handling, and instant table updates upon `201 Created`; live-verified all three scenarios (frontend validation block, backend `409 Conflict` on duplicate barcode `DEMO-0001`, and valid product creation).
+- Verified clean Next.js production build (`npm.cmd run build` — 0 TypeScript/build errors, routes `/`, `/_not-found`, `/products`).
+- Opened, reviewed, and merged **Pull Request `#2`** (`75a270b`, commit `bb8bab4`) into `main`, pulled `main`, and deleted `feature/frontend-products`.
+
+### Key Concepts Learned in Level 6
+- `Node.js` vs. `npm` vs. `package.json` (`dependencies`, `scripts`) vs. `node_modules` (ignored in Git).
+- Library (`React`) vs. Framework (`Next.js`, `ASP.NET Core`) vs. ORM (`Entity Framework Core`), and how `TypeScript` compiles to `JavaScript`.
+- Next.js App Router (`src/app/.../page.tsx`), `"use client"`, `useState`, `useEffect`, `fetch`, `Promise.all`, and `Tailwind CSS` vs. plain `CSS`.
+- `Same-Origin Policy`, `Origin` (protocol + host + port), `CORS`, and why the fix belongs on the Backend (`AddCors` + `UseCors` in `Program.cs`).
+- Frontend `Form State` vs. TypeScript DTO mirrors (`CreateProductInput`) vs. Backend DTOs (`CreateProductDto`) and `Entity` models (`Product`).
+- Local vs. remote Git state during PR merge (`git pull origin main` required before `git branch -d`).
+
+### Boss Fight Learning Outcome
+- Understood that two servers cannot bind to port `3000` simultaneously (`address already in use` / `EADDRINUSE` or auto-shift to `3001` breaking CORS), and that each service must have its own dedicated port (`3000` for Next.js, `5009` for ASP.NET Core) aligned with `API_BASE_URL` and the Backend CORS policy.
+
+### Code Learning Review (Completed ✅)
+- **Files reviewed:** `frontend/src/lib/api.ts`, `frontend/src/app/products/page.tsx`, `frontend/src/components/AddProductForm.tsx` (including line-by-line walkthrough of `handleSubmit`), and `backend/AbuAmmar.Api/Program.cs` (CORS).
+- **Concepts covered:** `fetch` POST + `response.ok` error checking (`ApiError`), parallel fetching via `Promise.all`, state updates without page reload, `event.preventDefault()`, destructuring `{ errors, payload }`, `try / catch / finally` with `submitting` guard, and `NEXT_PUBLIC_API_URL` environment configuration for later deployment.
+
+---
+
+## Remaining Roadmap & Next Step
+- **Next Level — Level 7 — Inventory Logic (`منطق المخزون`):**
+  - Incoming deliveries (batches with expiry date & Weighted Average Cost update), outgoing/damaged movements, preventing negative stock in the Backend, database transactions, and low-stock alerts.
+- **Upcoming Levels (8 → 12):**
+  - Level 8: Security & Auth (password hashing, JWT, OwnerAdmin/Cashier roles, intentional merge conflict).
+  - Level 9: Cashier POS, Invoices, Returns & Test-Mode Online Payments (Stripe / Paymob overview + webhooks).
+  - Level 10: Testing & Debugging (stack traces, logs, debugger, xUnit tests, Postman, `docs/bug-journal.md`).
+  - Level 11: Quality, Security Audit (N+1, SQL injection) & UI/UX Polish.
+  - Level 12: Deployment (env vars & secrets, Docker, Google Cloud Run, CI with GitHub Actions, final demo).
